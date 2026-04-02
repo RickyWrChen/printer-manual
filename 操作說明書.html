@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>印表機掃描操作說明書 | Hướng Dẫn Quét Tài Liệu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            color: #0066cc;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .header .subtitle {
+            font-size: 24px;
+            color: #ff6600;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .header .vietnamese {
+            font-size: 20px;
+            color: #666;
+        }
+        
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+        
+        .warning-box strong {
+            color: #856404;
+        }
+        
+        .warning-box .vietnamese {
+            display: block;
+            margin-top: 8px;
+            color: #666;
+        }
+        
+        .step {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background-color: #0066cc;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .step-title .zh {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .step-title .vi {
+            font-size: 14px;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        .step-content {
+            margin-left: 65px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 4px;
+            border-left: 3px solid #0066cc;
+        }
+        
+        .step-description {
+            margin-bottom: 15px;
+        }
+        
+        .step-description .zh {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .step-description .vi {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .step-image {
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .step-image img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .highlight {
+            background-color: #ffffcc;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .success-box {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            color: #155724;
+        }
+        
+        .notes {
+            background-color: #e7f3ff;
+            border-left: 5px solid #0066cc;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 4px;
+        }
+        
+        .notes .title {
+            font-weight: bold;
+            color: #0066cc;
+            margin-bottom: 8px;
+        }
+        
+        .notes .content {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        @media print {
+            .step {
+                break-inside: avoid;
+            }
+            .container {
+                max-width: 100%;
+                padding: 20px;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 標題 -->
+        <div class="header">
+            <h1>📱 印表機掃描操作說明</h1>
+            <div class="subtitle">如何將檔案掃描到 USB 隨身碟</div>
+            <div class="vietnamese">Hướng dẫn quét tài liệu sang USB</div>
+        </div>
+        
+        <!-- 警告說明 -->
+        <div class="warning-box">
+            <strong>⚠️ 重要提示 / Lưu Ý Quan Trọng:</strong>
+            <p>超過 20 MB 的檔案無法掃描到郵件，僅可掃描到 USB 隨身碟</p>
+            <span class="vietnamese">Các tệp vượt quá 20 MB không thể được quét vào email, chỉ có thể quét vào USB</span>
+        </div>
+        
+        <!-- 步驟 0: USB孔位置 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">0</div>
+                <div class="step-title">
+                    <span class="zh">確認 USB 孔位置</span>
+                    <span class="vi">Xác định vị trí cổng USB</span>
+                </div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <span class="zh">USB 連接孔位置如下圖所示。請在將隨身碟插入前，先確認孔位位置。</span>
+                    <span class="vi">Vị trí cổng kết nối USB được hiển thị như hình dưới đây. Vui lòng xác nhận vị trí cổng trước khi cắm USB.</span>
+                </div>
+                <div class="step-image">
+                    <img src="0.jpg" alt="USB孔位置">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 步驟 1: 插入USB -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-title">
+                    <span class="zh">將 USB 隨身碟插入印表機</span>
+                    <span class="vi">Cắm USB vào máy in</span>
+                </div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <span class="zh">將 USB 隨身碟正確插入上方標示的 USB 孔位中。</span>
+                    <span class="vi">Cắm USB đầy đủ vào cổng USB được chỉ định ở trên.</span>
+                </div>
+                <div class="step-image">
+                    <img src="1.jpg" alt="USB已插入">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 步驟 2: 檢查USB是否被讀取 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-title">
+                    <span class="zh">按【Store File】檢查 USB 狀態</span>
+                    <span class="vi">Nhấn 【Store File】để kiểm tra trạng thái USB</span>
+                </div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <span class="zh">在印表機螢幕上按下 <span class="highlight">【Store File】</span> 按鈕。查看螢幕上 <span class="highlight">Remaining:</span> 的數值：</span>
+                    <span class="vi">Nhấn nút <span class="highlight">【Store File】</span> trên màn hình máy in. Kiểm tra giá trị <span class="highlight">Remaining:</span> trên màn hình:</span>
+                </div>
+                <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 15px;">
+                    <li style="margin-bottom: 8px;">
+                        <span class="zh"><strong>✓ 有數字顯示</strong>（例：5913.21 MB）= USB 已被成功讀取</span><br>
+                        <span class="vi" style="font-size: 14px; color: #666;">✓ <strong>Có số được hiển thị</strong>（ví dụ：5913.21 MB）= USB được đọc thành công</span>
+                    </li>
+                    <li>
+                        <span class="zh"><strong>✗ 顯示 "----"</strong> = USB 未被讀取（見下一步驟）</span><br>
+                        <span class="vi" style="font-size: 14px; color: #666;">✗ <strong>Hiển thị "----"</strong> = USB chưa được đọc（xem bước tiếp theo）</span>
+                    </li>
+                </ul>
+                <div class="step-description">
+                    <span class="zh">如果 USB 已被讀取，請選擇 <span class="highlight">【Store to Memory Device】</span> 後 <span class="highlight">【OK】</span> 繼續進行掃描作業。</span>
+                    <span class="vi">Nếu USB được đọc, hãy chọn <span class="highlight">【Store to Memory Device】</span> rồi nhấn <span class="highlight">【OK】</span> để tiếp tục quét.</span>
+                </div>
+                <div class="step-image">
+                    <img src="2.jpg" alt="檢查USB狀態">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 步驟 3: USB未被讀取 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div class="step-title">
+                    <span class="zh">USB 未被讀取的處理方式</span>
+                    <span class="vi">Cách xử lý khi USB chưa được đọc</span>
+                </div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <span class="zh">如果螢幕顯示 <span class="highlight">Remaining: ----,-- MB</span>，表示 USB 尚未被讀取。請嘗試以下操作：</span>
+                    <span class="vi">Nếu màn hình hiển thị <span class="highlight">Remaining: ----,-- MB</span>，USB chưa được đọc. Vui lòng thử các cách sau:</span>
+                </div>
+                <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 15px;">
+                    <li style="margin-bottom: 8px;">
+                        <span class="zh">重新拔出 USB 隨身碟，然後再次插入</span><br>
+                        <span class="vi" style="font-size: 14px; color: #666;">Rút USB ra và cắm lại vào</span>
+                    </li>
+                    <li style="margin-bottom: 8px;">
+                        <span class="zh">檢查 USB 是否已格式化</span><br>
+                        <span class="vi" style="font-size: 14px; color: #666;">Kiểm tra xem USB đã được định dạng hay chưa</span>
+                    </li>
+                    <li style="margin-bottom: 8px;">
+                        <span class="zh">嘗試使用另一個 USB 隨身碟</span><br>
+                        <span class="vi" style="font-size: 14px; color: #666;">Thử sử dụng một USB khác</span>
+                    </li>
+                    <li>
+                        <span class="zh">若問題仍未解決，請聯絡 IT 部門</span><br>
+                        <span class="vi" style="font-size: 14px; color: #666;">Nếu vấn đề vẫn tiếp diễn, vui lòng liên hệ phòng IT</span>
+                    </li>
+                </ul>
+                <div class="step-image">
+                    <img src="3.jpg" alt="USB未被讀取">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 步驟 4: 掃描進行中 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <div class="step-title">
+                    <span class="zh">進行文件掃描作業</span>
+                    <span class="vi">Thực hiện quét tài liệu</span>
+                </div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <span class="zh">確認 USB 已被成功讀取後，請設定掃描參數（如掃描份數、顏色等），然後開始掃描作業。掃描完成後，螢幕將顯示以下訊息：</span>
+                    <span class="vi">Sau khi xác nhận USB được đọc thành công, hãy cài đặt các thông số quét（như số bản sao, màu sắc, v.v.）, sau đó bắt đầu quét. Khi quét hoàn thành, màn hình sẽ hiển thị thông báo sau:</span>
+                </div>
+                <div style="background-color: #e8f4f8; border-left: 5px solid #0066cc; padding: 15px; margin: 15px 0; border-radius: 4px;">
+                    <span class="zh" style="display: block; color: #0066cc; font-weight: bold;">【Writing ... Do not remove the memory storage device.】</span>
+                    <span class="vi" style="display: block; color: #666; font-size: 14px; margin-top: 5px;">【正在寫入...請勿移除隨身碟】</span>
+                </div>
+                <div class="step-description">
+                    <span class="zh"><strong>⚠️ 重要：在此期間，請勿移除 USB 隨身碟。</strong></span><br>
+                    <span class="vi" style="font-size: 14px; color: #666;"><strong>⚠️ Quan trọng: Không được rút USB trong thời gian này.</strong></span>
+                </div>
+                <div class="step-image">
+                    <img src="4.jpg" alt="掃描進行中">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 步驟 5: 掃描完成 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <div class="step-title">
+                    <span class="zh">移除 USB 隨身碟</span>
+                    <span class="vi">Tháo dỡ USB</span>
+                </div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <span class="zh">當螢幕顯示以下訊息時，表示檔案已寫入完成，可以安全地移除 USB 隨身碟：</span>
+                    <span class="vi">Khi màn hình hiển thị thông báo sau, tệp đã được ghi xong, bạn có thể tháo dỡ USB một cách an toàn:</span>
+                </div>
+                <div style="background-color: #d4edda; border-left: 5px solid #28a745; padding: 15px; margin: 15px 0; border-radius: 4px;">
+                    <span class="zh" style="display: block; color: #155724; font-weight: bold;">【Writing complete. The memory storage device can be removed safely.】</span>
+                    <span class="vi" style="display: block; color: #666; font-size: 14px; margin-top: 5px;">【寫入完成。隨身碟可以安全移除。】</span>
+                </div>
+                <div class="step-description">
+                    <span class="zh">輕輕拔出 USB 隨身碟即可。您的掃描檔案已安全保存在 USB 中。</span><br>
+                    <span class="vi" style="font-size: 14px; color: #666;">Nhẹ nhàng rút USB ra. Tệp quét của bạn đã được lưu trữ an toàn trong USB.</span>
+                </div>
+                <div class="step-image">
+                    <img src="5.jpg" alt="掃描完成">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 要點總結 -->
+        <div class="notes">
+            <div class="title">📋 重點提醒 / Những Điểm Quan Trọng:</div>
+            <div class="content">
+                <span class="zh">✓ 第一次使用前，務必先按【Store File】檢查 USB 是否被讀取</span><br>
+                <span class="vi" style="font-size: 14px; color: #666;">✓ Trước khi sử dụng lần đầu, hãy nhấn 【Store File】 để kiểm tra xem USB có được đọc hay không</span>
+            </div>
+            <div class="content">
+                <span class="zh">✓ 掃描過程中，若顯示「Writing...」，請勿開啟或移動隨身碟</span><br>
+                <span class="vi" style="font-size: 14px; color: #666;">✓ Trong quá trình quét, nếu hiển thị「Writing...」, không được mở hoặc di chuyển USB</span>
+            </div>
+            <div class="content">
+                <span class="zh">✓ 超過 20 MB 的檔案請改用 USB 儲存，不要用郵件功能</span><br>
+                <span class="vi" style="font-size: 14px; color: #666;">✓ Các tệp trên 20 MB hãy lưu trữ trên USB, không sử dụng chức năng email</span>
+            </div>
+            <div class="content">
+                <span class="zh">✓ 如有任何問題，請聯絡 IT 部門尋求協助</span><br>
+                <span class="vi" style="font-size: 14px; color: #666;">✓ Nếu có bất kỳ vấn đề nào, vui lòng liên hệ phòng IT để được hỗ trợ</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
